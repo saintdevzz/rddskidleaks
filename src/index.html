@@ -18,12 +18,11 @@
     </head>
 
     <body>
-        <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="liquid-glass-refraction" color-interpolation-filters="sRGB" x="-20%" y="-20%" width="140%" height="140%"><feImage id="liquid-glass-map" x="0" y="0" width="2" height="2" preserveAspectRatio="none" result="map" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNoaGgAAAMEAYFL09IQAAAAAElFTkSuQmCC"/><feDisplacementMap in="SourceGraphic" in2="map" scale="10" xChannelSelector="R" yChannelSelector="G" result="displaced"/><feColorMatrix in="displaced" type="saturate" values="1.15"/></filter></defs></svg>
-        <div class="blob b1"></div>
-        <div class="blob b2"></div>
-        <div class="blob b3"></div>
+        <div data-dynamic class="blob b1"></div>
+        <div data-dynamic class="blob b2"></div>
+        <div data-dynamic class="blob b3"></div>
 
-        <header class="topbar">
+        <header class="topbar glass">
             <a class="brand" href="/">
                 <img class="brand-logo" src="logo.svg" alt="Skidleaks">
                 <span>Skid<span>Leaks</span></span>
@@ -111,6 +110,6 @@
         <script src="js/jszip.min.js"></script>
         <script src="js/skidleaks.js"></script>
         <script src="js/dropdowns.js"></script>
-        <script src="js/liquid-glass.js"></script>
+        <script type="module" src="js/glass-init.js"></script>
     </body>
 </html>
