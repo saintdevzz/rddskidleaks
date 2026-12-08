@@ -16,6 +16,7 @@ const usageMsg = `[*] USAGE: ${basePath}?channel=<CHANNEL_NAME>&binaryType=<BINA
 
     Extra Notes:
     * If \`channel\` isn't provided, it will default to "LIVE" (the production channel)
+    * If \`version\` isn't provided, the latest version for the given \`binaryType\`/\`channel\` is fetched automatically
 `;
 
 const hostPath = "https://setup-aws.rbxcdn.com"; // Only the AWS mirror has proper CORS cfg
@@ -191,8 +192,27 @@ function downloadFromForm() {
     window.open(getPermLink(), "_self");
 };
 
-function copyPermLink() {
-    navigator.clipboard.writeText(getPermLink());
+async function copyPermLink() {
+    // Pin the latest version into the link if no specific version was given,
+    // so the copied link keeps pointing at the version that was current now.
+    if (! downloadForm.version.value.trim()) {
+        try {
+            const latest = await fetchLatestVersion(
+                downloadForm.binaryType.value,
+                downloadForm.channel.value.trim() || downloadForm.channel.placeholder
+            );
+            downloadForm.version.value = latest;
+            log(`[+] Latest version: ${latest}`);
+        } catch (err) {
+            log(`[!] Could not fetch latest version to pin in link (${err && err.message ? err.message : err}), copying link without a version`);
+        }
+    }
+
+    try {
+        await navigator.clipboard.writeText(getPermLink());
+    } catch (err) {
+        log(`[!] Failed to copy permanent link to clipboard (${err && err.message ? err.message : err})`);
+    }
 };
 
 function scrollToBottom() {
@@ -276,6 +296,74 @@ function getQuery(queryString) {
     return urlParams.get(queryString) || null;
 };
 
+async function fetchTextWithTimeout(url, timeoutMs = 12000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+        const resp = await fetch(url, { signal: controller.signal });
+        if (! resp.ok) {
+            throw new Error(`HTTP ${resp.status}`);
+        }
+        return await resp.text();
+    } finally {
+        clearTimeout(timer);
+    }
+};
+
+// Fetch the latest version hash for a binaryType/channel from Roblox's
+// clientsettings API. That API sends no CORS headers, so a direct fetch
+// only works sometimes — fall back to public CORS proxies in turn.
+async function fetchLatestVersion(binaryTypeName, channelName) {
+    const target = `https://clientsettings.roblox.com/v2/client-version/${encodeURIComponent(binaryTypeName)}/channel/${encodeURIComponent(channelName)}`;
+
+    const candidates = [
+        target,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
+        `https://r.jina.ai/${target}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`,
+        `https://proxy.corsfix.com/?${target}`,
+    ];
+
+    let lastError = null;
+
+    for (const url of candidates) {
+        try {
+            const text = await fetchTextWithTimeout(url);
+            if (! text) {
+                continue;
+            }
+
+            let latest = null;
+
+            try {
+                const data = JSON.parse(text);
+                const match = String(data.clientVersionUpload || data.versionUpload || "").match(/version-[0-9a-f]+/i);
+                if (match) {
+                    latest = match[0];
+                }
+            } catch (err) {
+                // Not JSON — fall through to the plain-text search below
+            }
+
+            if (! latest) {
+                const match = text.match(/version-[0-9a-f]+/i);
+                if (match) {
+                    latest = match[0];
+                }
+            }
+
+            if (latest) {
+                return latest.toLowerCase();
+            }
+        } catch (err) {
+            lastError = err;
+        }
+    }
+
+    throw lastError || new Error("No source returned a version hash");
+};
+
 let channel = getQuery("channel");
 let version = getQuery("version") || getQuery("guid");
 let binaryType = getQuery("binaryType");
@@ -293,7 +381,7 @@ let zip;
 
 main();
 
-function main() {
+async function main() {
     if (window.location.search === "") {
         downloadFormDiv.hidden = false;
         log(usageMsg, "\n", false);
@@ -394,24 +482,45 @@ function main() {
     if (version) {
         fetchManifest();
     } else {
-        const binaryTypeEncoded = escHtml(binaryType);
-        const channelNameEncoded = escHtml(channel);
+        // No version given — fetch the latest one for this binaryType/channel
+        log(`[+] Fetching latest version for ${binaryType}@${channel}..`);
 
-        const clientSettingsUrl = `https://clientsettings.roblox.com/v2/client-version/${binaryTypeEncoded}/channel/${channelNameEncoded}`;
-        log("Copy the version hash (the area with \"version-xxxxxxxxxxxxxxxx\" in double-quotes) from the page in the link below (we can't because of CORS), and paste it in the field named \"Version Hash\" in the form above\n");
-        consoleText.innerHTML += `<a target="_blank" href="${clientSettingsUrl}">${clientSettingsUrl}</a><br><br><br>`;
+        try {
+            version = await fetchLatestVersion(binaryType, channel);
+        } catch (err) {
+            const binaryTypeEncoded = escHtml(binaryType);
+            const channelNameEncoded = escHtml(channel);
 
-        // Same options as may have been input from the page before
-        downloadForm.channel.value = channelNameEncoded;
-        downloadForm.binaryType.value = binaryTypeEncoded;
+            const clientSettingsUrl = `https://clientsettings.roblox.com/v2/client-version/${binaryTypeEncoded}/channel/${channelNameEncoded}`;
+            log(`[!] Auto-fetch for latest version failed (${err && err.message ? err.message : err}).`);
+            log("Copy the version hash (the area with \"version-xxxxxxxxxxxxxxxx\" in double-quotes) from the page in the link below, and paste it in the field named \"Version Hash\" in the form above\n");
+            consoleText.innerHTML += `<a target="_blank" href="${clientSettingsUrl}">${clientSettingsUrl}</a><br><br><br>`;
+
+            // Same options as may have been input from the page before
+            downloadForm.channel.value = channelNameEncoded;
+            downloadForm.binaryType.value = binaryTypeEncoded;
+            populateArchSelect(binaryType);
+            archSelect.value = arch;
+            downloadForm.compressZip.checked = compressZip;
+            downloadForm.compressionLevel.value = compressionLevel;
+
+            downloadFormDiv.hidden = false;
+
+            return;
+        }
+
+        log(`[+] Latest version: ${version}`);
+
+        // Same options as may have been input from the page before, with the fetched version filled in
+        downloadForm.channel.value = channel;
+        downloadForm.binaryType.value = binaryType;
         populateArchSelect(binaryType);
         archSelect.value = arch;
+        downloadForm.version.value = version;
         downloadForm.compressZip.checked = compressZip;
         downloadForm.compressionLevel.value = compressionLevel;
 
-        downloadFormDiv.hidden = false;
-
-        return;
+        fetchManifest();
     }
 };
 
