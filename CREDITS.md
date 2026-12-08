@@ -8,7 +8,7 @@ Skidleaks is based on **RDD ("Roblox Deployment Downloader")** by **Latte Softwo
 
 ## License
 
-MIT License — Copyright (c) 2024-2026 Latte Softworks <https://latte.to>
+MIT License — Copyright (c) 2024-2025 2026 Latte Softworks <https://latte.to>
 
 See [LICENSE](LICENSE) for the full license text.
 
