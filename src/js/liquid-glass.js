@@ -7,7 +7,7 @@
     }
 
     var radius = 14;
-    var bevel = 22;
+    var bevel = 12;
     var lastW = 0;
     var lastH = 0;
     var raf = 0;
@@ -36,7 +36,7 @@
             for (var x = 0; x < w; x++) {
                 var inside = -sdf(x, y, w, h);
                 var t = Math.max(0, Math.min(1, inside / bevel));
-                var mag = inside >= bevel ? 0 : Math.pow(1 - t, 1.4);
+                var mag = inside >= bevel ? 0 : Math.pow(1 - t, 2.0);
 
                 var gx = sdf(x + 1, y, w, h) - sdf(x - 1, y, w, h);
                 var gy = sdf(x, y + 1, w, h) - sdf(x, y - 1, w, h);

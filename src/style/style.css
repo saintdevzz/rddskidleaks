@@ -162,8 +162,8 @@ body {
     border-radius: inherit;
     z-index: -2;
     pointer-events: none;
-    -webkit-backdrop-filter: blur(2px) saturate(180%) brightness(1.1);
-    backdrop-filter: blur(2px) saturate(180%) brightness(1.1);
+    -webkit-backdrop-filter: blur(2px) saturate(150%) brightness(1.05);
+    backdrop-filter: blur(2px) saturate(150%) brightness(1.05);
     -webkit-mask-image: radial-gradient(120% 120% at 50% 50%, transparent 55%, #000 96%);
     mask-image: radial-gradient(120% 120% at 50% 50%, transparent 55%, #000 96%);
 }
@@ -192,8 +192,8 @@ body {
 
 @supports (backdrop-filter: url("#liquid-glass-refraction")) {
     .topbar {
-        -webkit-backdrop-filter: blur(3px) saturate(180%) brightness(1.08);
-        backdrop-filter: blur(3px) saturate(180%) brightness(1.08);
+        -webkit-backdrop-filter: blur(2px) saturate(140%) brightness(1.04);
+        backdrop-filter: blur(2px) saturate(140%) brightness(1.04);
     }
 
     .topbar::before {
