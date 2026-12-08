@@ -7,94 +7,98 @@
     Copyright (C) 2026 Latte Softworks <latte.to> | MIT License
 -->
 
-<html lang=”en”>
+<html lang="en">
     <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="theme-color" content="#ffa267">
         <title>Skidleaks</title>
-        <link rel="icon" href="favicon.svg">
-
-        <style>
-            @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap');
-
-            :root {
-                color-scheme: dark light;
-            }
-
-            body {
-                font-family: 'JetBrains Mono', monospace;
-            }
-
-            form {
-                border-width: thin;
-                border-style: solid;
-                border-radius: 4px;
-                margin-left: 10px;
-                width: fit-content;
-                padding: 18px 18px 18px 18px;
-                line-height: 24px;
-            }
-
-            output {
-                white-space: pre-wrap;
-            }
-
-            button {
-                font-weight: normal;
-            }
-
-            a:link {
-                color: rgb(43, 162, 241);
-                font-weight: bolder;
-            }
-
-            a:visited {
-                color: rgb(43, 162, 241);
-                font-weight: bolder;
-            }
-        </style>
+        <link rel="icon" type="image/svg+xml" href="favicon.svg">
+        <link rel="stylesheet" href="style/style.css">
     </head>
 
     <body>
-        <p>Skidleaks - "Roblox Deployment Downloader" &#40;<a target="_blank" href="https://github.com/saintdevzz/rddskidleaks">GitHub Repository</a>&#41;<br>Copyright (c) 2026 Latte Softworks <a target="_blank" href="https://latte.to">&lt;latte.to&gt;</a> | <a target="_blank" href="https://github.com/latte-soft/rdd/blob/master/LICENSE">MIT License</a></p>
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
 
-        <noscript><p>&#40;This site doesn't work without JavaScript Enabled!&#41;</p></noscript>
+        <header class="topbar">
+            <a class="brand" href="/">
+                <img src="favicon.svg" alt="Skidleaks">
+                <span>Skid<span>Leaks</span></span>
+            </a>
+            <nav>
+                <a href="/" class="active">RDD</a>
+                <a href="https://skidleaks.com/pastes">Pastes</a>
+                <a href="https://github.com/saintdevzz/rddskidleaks" target="_blank">GitHub</a>
+            </nav>
+        </header>
 
-        <!-- Shown by skidleaks.js if there's no query args -->
-        <div hidden id="downloadFormDiv">
-            <form id="downloadForm" target="_blank" action="">
-                <label for="binaryType">Binary Type:</label>
-                <select id="binaryType" name="binaryType">
-                    <option value="WindowsPlayer">WindowsPlayer</option>
-                    <option value="WindowsStudio64">WindowsStudio64</option>
-                    <option value="MacPlayer">MacPlayer</option>
-                    <option value="MacStudio">MacStudio</option>
-                </select>
-                <br>
-                <label for="arch">Binary Arch:</label>
-                <select id="arch" name="arch"></select>
-                <br>
-                <label for="channel">Channel Name:</label>
-                <input id="channel" name="channel" type="text" placeholder="LIVE">
-                <br>
-                <label for="version">Version Hash:</label>
-                <input id="version" name="version" type="text"> <b>&#40;Optional, empty = latest&#41;</b>
-                <br><br>
-                <label for="compressZip">Compress Output Zip:</label>
-                <input id="compressZip" name="compressZip" type="checkbox">
-                <br>
-                <label for="compressionLevel">Zip Compression Level (1-9):</label>
-                <input id="compressionLevel" name="compressionLevel" type="number" min="1" max="9" value="5">
-                <br><br>
-                <button type="button" onclick="downloadFromForm();">Download</button>
-                <button type="button" onclick="copyPermLink();">Copy Permanent Link</button>
-                <br>
-            </form>
-            <br>
-        </div>
+        <main class="content">
+            <div class="wrap">
+                <section>
+                    <h1 class="home-title">Roblox Deployment <span>Downloader</span></h1>
+                    <p class="home-sub">Locally download Roblox deployments (Windows/Mac) directly from your browser. Leave Version Hash empty to fetch the latest automatically.</p>
+                </section>
 
-        <output id="consoleText"></output>
-        <br>
+                <noscript><p class="noscript-box">&#40;This site doesn't work without JavaScript Enabled!&#41;</p></noscript>
+
+                <!-- Shown by skidleaks.js if there's no query args -->
+                <div hidden id="downloadFormDiv">
+                    <form id="downloadForm" class="card" target="_blank" action="">
+                        <h2 class="panel-title">Download <span>deployment</span></h2>
+
+                        <div class="field">
+                            <label class="field-label" for="binaryType">Binary Type</label>
+                            <select class="input" id="binaryType" name="binaryType">
+                                <option value="WindowsPlayer">WindowsPlayer</option>
+                                <option value="WindowsStudio64">WindowsStudio64</option>
+                                <option value="MacPlayer">MacPlayer</option>
+                                <option value="MacStudio">MacStudio</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label class="field-label" for="arch">Binary Arch</label>
+                            <select class="input" id="arch" name="arch"></select>
+                        </div>
+
+                        <div class="field">
+                            <label class="field-label" for="channel">Channel Name</label>
+                            <input class="input" id="channel" name="channel" type="text" placeholder="LIVE">
+                        </div>
+
+                        <div class="field">
+                            <label class="field-label" for="version">Version Hash <b>(Optional, empty = latest)</b></label>
+                            <input class="input" id="version" name="version" type="text">
+                        </div>
+
+                        <div class="field">
+                            <label class="check-row" for="compressZip">
+                                <input class="input-check" id="compressZip" name="compressZip" type="checkbox">
+                                Compress Output Zip
+                            </label>
+                        </div>
+
+                        <div class="field">
+                            <label class="field-label" for="compressionLevel">Zip Compression Level (1-9)</label>
+                            <input class="input" id="compressionLevel" name="compressionLevel" type="number" min="1" max="9" value="5">
+                        </div>
+
+                        <div class="btn-row">
+                            <button class="home-btn primary" type="button" onclick="downloadFromForm();">Download</button>
+                            <button class="home-btn ghost" type="button" onclick="copyPermLink();">Copy Permanent Link</button>
+                        </div>
+                    </form>
+                </div>
+
+                <output id="consoleText" class="output-box"></output>
+
+                <p class="credit">Copyright (c) 2026 Latte Softworks <a target="_blank" href="https://latte.to">&lt;latte.to&gt;</a> | <a target="_blank" href="https://github.com/latte-soft/rdd/blob/master/LICENSE">MIT License</a> | Original source: <a target="_blank" href="https://github.com/latte-soft/rdd">github.com/latte-soft/rdd</a></p>
+            </div>
+        </main>
+
+        <script src="js/jszip.min.js"></script>
+        <script src="js/skidleaks.js"></script>
     </body>
-
-    <script src="js/jszip.min.js"></script>
-    <script src="js/skidleaks.js"></script>
 </html>
