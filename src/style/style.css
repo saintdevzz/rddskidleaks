@@ -712,6 +712,66 @@ textarea.input {
     font-weight: 600;
 }
 
+.console-box {
+    height: min(420px, 55vh);
+    overflow-y: auto;
+}
+
+.home-btn.copied-success {
+    background: #22b573;
+    border-color: #22b573;
+    color: #ffffff;
+    transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.home-btn.ghost.copied-success:hover {
+    background: #22b573;
+    border-color: #22b573;
+    color: #ffffff;
+}
+
+.home-btn.copied-failed {
+    background: rgba(255,70,70,0.18);
+    border-color: rgba(255,70,70,0.35);
+    color: #ff8a8a;
+    transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.home-btn .btn-check {
+    display: inline-block;
+    vertical-align: -2px;
+}
+
+.section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffa267;
+    margin-bottom: 10px;
+}
+
+.compression-level-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin-top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.compression-level-wrap.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 12px;
+}
+
+.compression-level-inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.compression-level-inner .field {
+    margin-bottom: 0;
+}
+
 @media (max-width: 760px) {
     .topbar {
         left: 12px;

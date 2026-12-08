@@ -168,6 +168,20 @@ binaryTypeSelect.addEventListener("change", function() {
 
 populateArchSelect(binaryTypeSelect.value);
 
+function syncCompressionOptions() {
+    const wrap = document.getElementById("compressionLevelWrap");
+    const box = document.getElementById("compressZip");
+    if (wrap && box) {
+        wrap.classList.toggle("open", box.checked);
+    }
+}
+
+const compressZipCheckbox = document.getElementById("compressZip");
+if (compressZipCheckbox) {
+    compressZipCheckbox.addEventListener("change", syncCompressionOptions);
+    syncCompressionOptions();
+}
+
 function getPermLink() {
     const channelName = downloadForm.channel.value.trim() || downloadForm.channel.placeholder;
     let queryString = `?channel=${encodeURIComponent(channelName)}&binaryType=${encodeURIComponent(downloadForm.binaryType.value)}`;
@@ -197,32 +211,85 @@ function downloadFromForm() {
 };
 
 async function copyPermLink() {
-    // Pin the latest version into the link if no specific version was given,
-    // so the copied link keeps pointing at the version that was current now.
+    const btn = document.getElementById("copyPermLinkBtn");
+    let restoreTimer = null;
+
+    function showFeedback(kind) {
+        if (! btn) {
+            return;
+        }
+
+        if (! btn.dataset.originalHtml) {
+            btn.dataset.originalHtml = btn.innerHTML;
+        }
+
+        if (restoreTimer) {
+            clearTimeout(restoreTimer);
+            restoreTimer = null;
+        }
+
+        btn.classList.remove("copied-success", "copied-failed");
+        void btn.offsetWidth;
+
+        if (kind === "success") {
+            btn.classList.add("copied-success");
+            btn.innerHTML = '<svg class="btn-check" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg> Copied';
+        } else if (kind === "failed") {
+            btn.classList.add("copied-failed");
+            btn.innerHTML = "Copy failed";
+        } else {
+            btn.innerHTML = "Copying…";
+        }
+
+        btn.disabled = true;
+
+        if (kind !== "busy") {
+            restoreTimer = setTimeout(function() {
+                btn.classList.remove("copied-success", "copied-failed");
+                btn.innerHTML = btn.dataset.originalHtml;
+                btn.disabled = false;
+            }, 1800);
+        }
+    }
+
+    showFeedback("busy");
+
     if (! downloadForm.version.value.trim()) {
         try {
-            const latest = await fetchLatestVersion(
-                downloadForm.binaryType.value,
-                downloadForm.channel.value.trim() || downloadForm.channel.placeholder
-            );
-            downloadForm.version.value = latest;
-            log(`[+] Latest version: ${latest}`);
+            const latest = await Promise.race([
+                fetchLatestVersion(
+                    downloadForm.binaryType.value,
+                    downloadForm.channel.value.trim() || downloadForm.channel.placeholder,
+                    2500
+                ),
+                new Promise((resolve) => setTimeout(() => resolve(""), 2500)),
+            ]);
+
+            if (latest) {
+                downloadForm.version.value = latest;
+                log(`[+] Latest version: ${latest}`);
+                if (typeof window.syncCustomDropdowns === "function") {
+                    window.syncCustomDropdowns();
+                }
+            }
         } catch (err) {
-            log(`[!] Could not fetch latest version to pin in link (${err && err.message ? err.message : err}), copying link without a version`);
+            // Copy without a pinned version; opening the link auto-fetches latest
         }
     }
 
     try {
         await navigator.clipboard.writeText(getPermLink());
+        showFeedback("success");
     } catch (err) {
+        showFeedback("failed");
         log(`[!] Failed to copy permanent link to clipboard (${err && err.message ? err.message : err})`);
     }
 };
 
 function scrollToBottom() {
-    window.scrollTo({
-        top: document.body.scrollHeight
-    });
+    if (consoleText) {
+        consoleText.scrollTop = consoleText.scrollHeight;
+    }
 };
 
 function escHtml(originalText) {
@@ -318,7 +385,7 @@ async function fetchTextWithTimeout(url, timeoutMs = 12000) {
 // Fetch the latest version hash for a binaryType/channel from Roblox's
 // clientsettings API. That API sends no CORS headers, so a direct fetch
 // only works sometimes — fall back to public CORS proxies in turn.
-async function fetchLatestVersion(binaryTypeName, channelName) {
+async function fetchLatestVersion(binaryTypeName, channelName, attemptTimeoutMs = 12000) {
     const target = `https://clientsettings.roblox.com/v2/client-version/${encodeURIComponent(binaryTypeName)}/channel/${encodeURIComponent(channelName)}`;
 
     const candidates = [
@@ -333,7 +400,7 @@ async function fetchLatestVersion(binaryTypeName, channelName) {
 
     for (const url of candidates) {
         try {
-            const text = await fetchTextWithTimeout(url);
+            const text = await fetchTextWithTimeout(url, attemptTimeoutMs);
             if (! text) {
                 continue;
             }
@@ -506,6 +573,7 @@ async function main() {
             populateArchSelect(binaryType);
             archSelect.value = arch;
             downloadForm.compressZip.checked = compressZip;
+        syncCompressionOptions();
             downloadForm.compressionLevel.value = compressionLevel;
 
             downloadFormDiv.hidden = false;
@@ -522,6 +590,7 @@ async function main() {
         archSelect.value = arch;
         downloadForm.version.value = version;
         downloadForm.compressZip.checked = compressZip;
+        syncCompressionOptions();
         downloadForm.compressionLevel.value = compressionLevel;
 
         fetchManifest();

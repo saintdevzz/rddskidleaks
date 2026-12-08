@@ -40,6 +40,9 @@
                 <section>
                     <h1 class="home-title">Roblox Deployment <span>Downloader</span></h1>
                     <p class="home-sub">Locally download Roblox deployments (Windows/Mac) directly from your browser. Leave Version Hash empty to fetch the latest automatically.</p>
+                    <div class="home-actions">
+                        <a class="home-btn ghost" href="https://rdd.latte.to" target="_blank">Original RDD</a>
+                    </div>
                 </section>
 
                 <noscript><p class="noscript-box">&#40;This site doesn't work without JavaScript Enabled!&#41;</p></noscript>
@@ -75,26 +78,30 @@
                         </div>
 
                         <div class="field">
+                            <div class="section-title">Compression</div>
                             <label class="custom-check" for="compressZip">
                                 <input id="compressZip" name="compressZip" type="checkbox">
                                 <span class="custom-box"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7" /></svg></span>
                                 <span>Compress Output Zip</span>
                             </label>
-                        </div>
-
-                        <div class="field">
-                            <label class="field-label" for="compressionLevel">Zip Compression Level (1-9)</label>
-                            <input class="input" id="compressionLevel" name="compressionLevel" type="number" min="1" max="9" value="5">
+                            <div id="compressionLevelWrap" class="compression-level-wrap">
+                                <div class="compression-level-inner">
+                                    <div class="field">
+                                        <label class="field-label" for="compressionLevel">Zip Compression Level (1-9)</label>
+                                        <input class="input" id="compressionLevel" name="compressionLevel" type="number" min="1" max="9" value="5">
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="btn-row">
                             <button class="home-btn primary" type="button" onclick="downloadFromForm();">Download</button>
-                            <button class="home-btn ghost" type="button" onclick="copyPermLink();">Copy Permanent Link</button>
+                            <button class="home-btn ghost" type="button" id="copyPermLinkBtn" onclick="copyPermLink();">Copy Permanent Link</button>
                         </div>
                     </form>
                 </div>
 
-                <output id="consoleText" class="output-box"></output>
+                <output id="consoleText" class="output-box console-box"></output>
 
                 <p class="credit">Copyright (c) 2026 Latte Softworks <a target="_blank" href="https://latte.to">&lt;latte.to&gt;</a> | <a target="_blank" href="https://github.com/latte-soft/rdd/blob/master/LICENSE">MIT License</a> | Original source: <a target="_blank" href="https://github.com/latte-soft/rdd">github.com/latte-soft/rdd</a></p>
             </div>
