@@ -2,7 +2,7 @@
     Skidleaks
     Original source: https://github.com/latte-soft/rdd
 
-    Copyright (C) 2024-2025 2026 Latte Softworks <latte.to> | MIT License
+    Copyright (C) 2026 Latte Softworks <latte.to> | MIT License
 */
 
 const basePath = window.location.href.split("?")[0];
