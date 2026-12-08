@@ -1,8 +1,8 @@
 /*
-    skidleaks - unofficial rehost based on rdd by Latte Softworks
-    Original: https://github.com/latte-soft/rdd (officially hosted at https://rdd.latte.to)
+    Skidleaks
+    Original source: https://github.com/latte-soft/rdd
 
-    Original Copyright (C) 2024-2026 Latte Softworks <latte.to> | MIT License
+    Copyright (C) 2024-2026 Latte Softworks <latte.to> | MIT License
 */
 
 const basePath = window.location.href.split("?")[0];
