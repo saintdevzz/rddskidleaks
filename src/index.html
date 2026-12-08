@@ -24,7 +24,7 @@
 
         <header class="topbar">
             <a class="brand" href="/">
-                <img src="favicon.svg" alt="Skidleaks">
+                <img class="brand-logo" src="logo.svg" alt="Skidleaks">
                 <span>Skid<span>Leaks</span></span>
             </a>
             <nav>
@@ -50,7 +50,7 @@
 
                         <div class="field">
                             <label class="field-label" for="binaryType">Binary Type</label>
-                            <select class="input" id="binaryType" name="binaryType">
+                            <select class="input" id="binaryType" name="binaryType" data-custom-dropdown>
                                 <option value="WindowsPlayer">WindowsPlayer</option>
                                 <option value="WindowsStudio64">WindowsStudio64</option>
                                 <option value="MacPlayer">MacPlayer</option>
@@ -60,7 +60,7 @@
 
                         <div class="field">
                             <label class="field-label" for="arch">Binary Arch</label>
-                            <select class="input" id="arch" name="arch"></select>
+                            <select class="input" id="arch" name="arch" data-custom-dropdown>
                         </div>
 
                         <div class="field">
@@ -74,9 +74,10 @@
                         </div>
 
                         <div class="field">
-                            <label class="check-row" for="compressZip">
-                                <input class="input-check" id="compressZip" name="compressZip" type="checkbox">
-                                Compress Output Zip
+                            <label class="custom-check" for="compressZip">
+                                <input id="compressZip" name="compressZip" type="checkbox">
+                                <span class="custom-box"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7" /></svg></span>
+                                <span>Compress Output Zip</span>
                             </label>
                         </div>
 
@@ -100,5 +101,6 @@
 
         <script src="js/jszip.min.js"></script>
         <script src="js/skidleaks.js"></script>
+        <script src="js/dropdowns.js"></script>
     </body>
 </html>

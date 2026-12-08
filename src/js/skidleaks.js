@@ -156,6 +156,10 @@ function populateArchSelect(binaryTypeName) {
     if (binaryTypeObject.defaultArch) {
         archSelect.value = binaryTypeObject.defaultArch;
     }
+
+    if (typeof window.syncCustomDropdowns === "function") {
+        window.syncCustomDropdowns();
+    }
 };
 
 binaryTypeSelect.addEventListener("change", function() {
