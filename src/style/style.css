@@ -483,22 +483,22 @@ textarea.input {
     height: 18px;
     border-radius: 5px;
     background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.12);
+    border: 1px solid transparent;
     display: grid;
     place-items: center;
     color: transparent;
-    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
     flex-shrink: 0;
 }
 
 .custom-check input:checked + .custom-box {
-    background: rgba(255,162,103,0.16);
-    border-color: rgba(255,162,103,0.32);
-    color: #ffa267;
+    background: #ffa267;
+    border-color: transparent;
+    color: #ffffff;
 }
 
-.custom-check input:focus-visible + .custom-box {
-    border-color: rgba(255,162,103,0.5);
+.custom-check input:focus-visible {
+    outline: none;
 }
 
 .custom-box svg {
@@ -542,6 +542,10 @@ textarea.input {
     border-color: rgba(255,255,255,0.16);
 }
 
+.dropdown-trigger:focus {
+    outline: none;
+}
+
 .dropdown-trigger svg {
     flex-shrink: 0;
     color: rgba(255,255,255,0.45);
@@ -549,13 +553,12 @@ textarea.input {
 }
 
 .dropdown.open .dropdown-trigger {
-    border-color: rgba(255,162,103,0.4);
-    background: rgba(255,162,103,0.07);
+    border-color: rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.08);
 }
 
 .dropdown.open .dropdown-trigger svg {
     transform: rotate(180deg);
-    color: #ffa267;
 }
 
 .dropdown-menu {

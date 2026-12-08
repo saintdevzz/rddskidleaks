@@ -22,10 +22,6 @@
         return createSvg('<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>');
     }
 
-    function checkSvg() {
-        return createSvg('<svg class="dropdown-check" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>');
-    }
-
     function close(entry) {
         entry.wrapper.classList.remove("open");
     }
@@ -38,10 +34,6 @@
         entry.optionButtons.forEach(function(btn) {
             var active = btn.dataset.value === select.value;
             btn.classList.toggle("active", active);
-            var check = btn.querySelector(".dropdown-check");
-            if (check) {
-                check.style.display = active ? "" : "none";
-            }
         });
     }
 
@@ -59,12 +51,6 @@
             var span = document.createElement("span");
             span.textContent = opt.textContent;
             btn.appendChild(span);
-
-            var check = checkSvg();
-            if (opt.value !== select.value) {
-                check.style.display = "none";
-            }
-            btn.appendChild(check);
 
             btn.addEventListener("click", function(event) {
                 event.stopPropagation();
