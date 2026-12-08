@@ -78,6 +78,14 @@ body {
     background: rgba(255, 255, 255, 0.28);
 }
 
+.page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #0a0a0a;
+    pointer-events: none;
+}
+
 .blob {
     position: fixed;
     border-radius: 50%;
